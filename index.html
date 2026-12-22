@@ -15,7 +15,9 @@
     <header>
         <img class="icon" src="icon.svg" alt="">
         <h1>Card Cook</h1>
-        <p class="tagline">Step-by-step picture recipes</p>
+        <p class="tagline">Free step-by-step picture recipes for
+            <button type="button" data-device="iphone" aria-pressed="true">iPhone</button> and
+            <button type="button" data-device="ipad" aria-pressed="false">iPad</button></p>
     </header>
 
     <section class="story">
@@ -23,7 +25,7 @@
             <h2>Don't read, just tap.</h2>
             <p>Card Cook knows where you are, what you need, and how long is left.</p>
         </div>
-        <img class="screen" src="images/01-cook-with-pictures.jpg" width="660" height="1434"
+        <img class="screen" src="images/iphone/01-cook-with-pictures.jpg" data-shot="01-cook-with-pictures" width="660" height="1434"
              alt="A card showing red cabbage, apple, sugar and butter going into a saucepan, with a timer running above.">
     </section>
 
@@ -33,7 +35,7 @@
             <p>Set your finish time and see when to start.</p>
             <p>Everything will be ready together.</p>
         </div>
-        <img class="screen" src="images/04-plan-your-meal-be-ready-on-time.jpg" width="660" height="1434" loading="lazy"
+        <img class="screen" src="images/iphone/04-plan-your-meal-be-ready-on-time.jpg" data-shot="04-plan-your-meal-be-ready-on-time" width="660" height="1434" loading="lazy"
              alt="A Sunday roast's timings: start at 10:45 to be ready by 13:00, each step with its start time.">
     </section>
 
@@ -42,17 +44,17 @@
             <h2>Fussy eaters, extra guests?</h2>
             <p>Skip ingredients, swap in alternatives, and scale the recipe.</p>
         </div>
-        <img class="screen" src="images/02-swap-skip-and-scale.jpg" width="660" height="1434" loading="lazy"
+        <img class="screen" src="images/iphone/02-swap-skip-and-scale.jpg" data-shot="02-swap-skip-and-scale" width="660" height="1434" loading="lazy"
              alt="A Sunday roast's parts: servings, choices of potatoes and Yorkshires, and switches for each side.">
     </section>
 
     <section class="story">
         <div class="words">
-            <h2>On a diet? Watching your salt?</h2>
+            <h2>Watching what you eat?</h2>
             <p>See estimates for calories, fat, sugars and salt.</p>
             <p>Find which ingredients contribute most.</p>
         </div>
-        <img class="screen" src="images/03-see-where-the-fat-comes-from.jpg" width="660" height="1434" loading="lazy"
+        <img class="screen" src="images/iphone/03-see-where-the-fat-comes-from.jpg" data-shot="03-see-where-the-fat-comes-from" width="660" height="1434" loading="lazy"
              alt="A salmon dinner's nutrition label, with its fat broken down by ingredient.">
     </section>
 
@@ -62,13 +64,18 @@
             <p>Find the perfect recipe. Limited time? Find something quick.</p>
             <p>Use up what's in the cupboard, avoid allergies, and filter by diet.</p>
         </div>
-        <img class="screen" src="images/05-find-the-perfect-meal.jpg" width="660" height="1434" loading="lazy"
+        <img class="screen" src="images/iphone/05-find-the-perfect-meal.jpg" data-shot="05-find-the-perfect-meal" width="660" height="1434" loading="lazy"
              alt="A search for cheese recipes, avoiding nuts, with matching recipes shown as cards.">
     </section>
 
-    <section class="closing">
-        <h2>Cook with confidence.</h2>
-        <p>Card Cook is for iPhone and iPad. Coming soon to the App Store.</p>
+    <section class="story">
+        <div class="words">
+            <h2>Small kitchen?</h2>
+            <p>Tell Card Cook what you have.</p>
+            <p>Recipes are planned around it.</p>
+        </div>
+        <img class="screen" src="images/iphone/06-planned-for-your-kitchen.jpg" data-shot="06-planned-for-your-kitchen" width="660" height="1434" loading="lazy"
+             alt="Configure Kitchen: a cook's own kitchen, its appliances and its pans and tins, each with its picture.">
     </section>
 
     <section class="small">
@@ -84,5 +91,30 @@
 <footer>
     © 2026 Stuart Wheelwright · <a href="privacy">Privacy policy</a>
 </footer>
+<script>
+// The story's screenshots, the iPhone's or the iPad's, as the toggle in the tagline chooses: the iPad's on an iPad,
+// else the iPhone's, then whichever the visitor last chose
+(() => {
+    const buttons = document.querySelectorAll("[data-device]");
+    const shots = document.querySelectorAll("img[data-shot]");
+    const sizes = { iphone: [660, 1434], ipad: [880, 1173] };
+    function show(device) {
+        document.body.dataset.device = device;
+        buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.device === device)));
+        shots.forEach(img => {
+            [img.width, img.height] = sizes[device];
+            img.src = `images/${device}/${img.dataset.shot}.jpg`;
+        });
+    }
+    buttons.forEach(b => b.addEventListener("click", () => {
+        show(b.dataset.device);
+        try { localStorage.setItem("device", b.dataset.device); } catch {}
+    }));
+    let chosen = null;
+    try { chosen = localStorage.getItem("device"); } catch {}
+    const onIpad = /iPad/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    show(chosen in sizes ? chosen : onIpad ? "ipad" : "iphone");
+})();
+</script>
 </body>
 </html>

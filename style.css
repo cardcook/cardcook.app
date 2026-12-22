@@ -2,9 +2,12 @@
     --bg: #ffffff;
     --text: #1c1c1e;
     --muted: #6c6c70;
-    --accent: #2f6fd6;
+    /* Links: the app's blue's hue and saturation (205°, 100%), darker to read as text on white (4.7:1) */
+    --accent: #0075CC;
     --rule: #e5e5ea;
     --frame: #1c1c1e;
+    /* The app's and its icon's blue (Theme.BlueHex, card_icon.json's front), the same in dark mode */
+    --blue: #0096FF;
     color-scheme: light dark;
 }
 
@@ -13,7 +16,8 @@
         --bg: #111113;
         --text: #f2f2f7;
         --muted: #a1a1a6;
-        --accent: #6ea2f5;
+        /* The app's blue itself, which reads on the dark (6:1) */
+        --accent: #0096FF;
         --rule: #2c2c2e;
         --frame: #3a3a3c;
     }
@@ -39,6 +43,8 @@ main.wide { max-width: 880px; }
 header { text-align: center; margin-bottom: 40px; }
 
 .icon {
+    display: block;
+    margin: 0 auto;
     width: 112px;
     height: 112px;
     border-radius: 22.5%;
@@ -48,6 +54,22 @@ header { text-align: center; margin-bottom: 40px; }
 h1 { font-size: 34px; margin: 16px 0 4px; }
 h2 { font-size: 22px; margin: 36px 0 8px; }
 .tagline { color: var(--muted); font-size: 19px; margin: 0; }
+
+/* "… for iPhone and iPad" in the tagline: each device's name a toggle, choosing which screenshots the story shows */
+.tagline button {
+    font: inherit;
+    font-size: 15px;
+    vertical-align: 1px;
+    color: var(--blue);
+    background: none;
+    border: 1px solid var(--blue);
+    border-radius: 999px;
+    padding: 1px 9px;
+    margin: 0 1px;
+    cursor: pointer;
+}
+
+.tagline button[aria-pressed="true"] { color: #ffffff; background: var(--blue); }
 
 a { color: var(--accent); }
 
@@ -61,7 +83,6 @@ li { margin: 4px 0; }
     align-items: center;
     gap: 24px;
     padding: 48px 0;
-    border-top: 1px solid var(--rule);
 }
 
 .story h2 { font-size: 28px; line-height: 1.2; margin: 0 0 12px; }
@@ -75,6 +96,9 @@ li { margin: 4px 0; }
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
 }
 
+/* The iPad's screens wider, and its frame's corners less round, as an iPad's are */
+body[data-device="ipad"] .screen { width: min(400px, 86vw); border-radius: 28px; }
+
 @media (min-width: 720px) {
     /* Words top-aligned with their screen */
     .story { flex-direction: row; justify-content: space-between; align-items: flex-start; gap: 56px; }
@@ -83,17 +107,7 @@ li { margin: 4px 0; }
     .story:nth-of-type(even) { flex-direction: row-reverse; }
 }
 
-.closing {
-    text-align: center;
-    padding: 48px 0;
-    border-top: 1px solid var(--rule);
-}
-
-.closing h2 { font-size: 28px; margin: 0 0 8px; }
-.closing p { font-size: 19px; margin: 0; }
-
 .small {
-    border-top: 1px solid var(--rule);
     padding-top: 8px;
 }
 
